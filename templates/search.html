@@ -1,0 +1,55 @@
+<!-- 酔いMAP 検索画面 -->
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>店舗検索 - 酔いMAP</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/search.css') }}" />
+</head>
+<body>
+  <header class="search-header">
+    <h1>店舗検索</h1>
+    <a href="/" class="back-link">ホーム地図へ戻る</a>
+  </header>
+
+  <main class="search-container">
+    <form id="search-form" class="search-form">
+      <div class="form-group">
+        <label for="area-input">地域名</label>
+        <input type="text" id="area-input" name="area" placeholder="例: 名古屋駅、栄、新宿" />
+      </div>
+
+      <fieldset class="form-group">
+        <legend>店舗の種類</legend>
+        <label><input type="radio" name="shop_type" value="all" checked /> すべて</label>
+        <label><input type="radio" name="shop_type" value="izakaya" /> 居酒屋</label>
+        <label><input type="radio" name="shop_type" value="bar" /> バー</label>
+      </fieldset>
+
+      <fieldset class="form-group">
+        <legend>お酒の種類</legend>
+        <label><input type="radio" name="alcohol_type" value="all" checked /> すべて</label>
+        <label><input type="radio" name="alcohol_type" value="beer" /> ビール</label>
+        <label><input type="radio" name="alcohol_type" value="sake" /> 日本酒</label>
+        <label><input type="radio" name="alcohol_type" value="shochu" /> 焼酎</label>
+        <label><input type="radio" name="alcohol_type" value="wine" /> ワイン</label>
+        <label><input type="radio" name="alcohol_type" value="whisky" /> ウイスキー</label>
+        <label><input type="radio" name="alcohol_type" value="cocktail" /> カクテル</label>
+        <label><input type="radio" name="alcohol_type" value="other" /> その他</label>
+      </fieldset>
+
+      <div class="form-actions">
+        <button type="submit" class="btn-primary">検索する</button>
+        <button type="button" id="reset-btn" class="btn-secondary">リセット</button>
+        <button type="button" id="show-map-btn" class="btn-outline">地図に表示</button>
+      </div>
+    </form>
+
+    <p id="search-status" class="search-status"></p>
+    <ul id="search-results" class="results-list"></ul>
+  </main>
+
+  <script src="{{ url_for('static', filename='js/search.js') }}"></script>
+</body>
+</html>
