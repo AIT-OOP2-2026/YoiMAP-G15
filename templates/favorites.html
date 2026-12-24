@@ -1,0 +1,61 @@
+{# お気に入り一覧画面（routes/favorite_routes.py の favorites_page() から表示） #}
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>お気に入り | 酔いMAP</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/favorites-history.css') }}">
+    <script src="{{ url_for('static', filename='js/favorites-history.js') }}" defer></script>
+</head>
+<body class="list-page">
+    <header class="list-header">
+        <a class="back-link" href="/">← ホーム</a>
+        <h1>お気に入り</h1>
+    </header>
+
+    <main class="list-main">
+        {# 登録・解除に失敗したとき、JavaScriptがここにメッセージを表示する #}
+        <p class="error-message" id="error-message" role="alert" hidden></p>
+
+        {% if favorites %}
+        <ul class="item-list">
+            {% for shop in favorites %}
+            {% set shop_name = shop.shop_name or '店舗名未取得' %}
+            <li class="item">
+                {# ハートを押すと解除、もう一度押すと再登録（処理は favorites-history.js） #}
+                <button class="favorite-button" type="button"
+                        data-shop-id="{{ shop.shop_id }}"
+                        aria-pressed="true"
+                        aria-label="{{ shop_name }}をお気に入りに登録">♥</button>
+
+                {# 店舗詳細画面へ移動。URLは店舗担当のルートに合わせること #}
+                <a class="item-link" href="/shops/{{ shop.shop_id }}">
+                    <span class="item-title">{{ shop_name }}</span>
+                    {% if shop.shop_type %}
+                    <span class="tag">{{ shop_type_labels[shop.shop_type] }}</span>
+                    {% endif %}
+                    {% if shop.address %}
+                    <span class="item-detail">{{ shop.address }}</span>
+                    {% endif %}
+                    {% if shop.opening_hours %}
+                    <span class="item-detail">営業時間 {{ shop.opening_hours }}</span>
+                    {% endif %}
+                    {% if shop.alcohol_types %}
+                    <span class="item-detail">
+                        {%- for value in shop.alcohol_types -%}
+                        {{ alcohol_type_labels.get(value, value) }}{{ '・' if not loop.last }}
+                        {%- endfor -%}
+                    </span>
+                    {% endif %}
+                </a>
+            </li>
+            {% endfor %}
+        </ul>
+        {% else %}
+        <p class="empty-message">お気に入りの店舗はまだありません。</p>
+        {% endif %}
+    </main>
+</body>
+</html>
