@@ -1,0 +1,19 @@
+# APIキー・環境変数
+.env
+.env.*
+!.env.example
+
+# 仮想環境
+.venv/
+venv/
+
+# Python
+__pycache__/
+*.pyc
+
+# データベース
+instance/
+*.db
+
+# macOS
+.DS_Store
