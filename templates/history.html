@@ -1,0 +1,44 @@
+{# 検索履歴画面（routes/history_routes.py の history_page() から表示） #}
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>検索履歴 | 酔いMAP</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/favorites-history.css') }}">
+</head>
+<body class="list-page">
+    <header class="list-header">
+        <a class="back-link" href="/">← ホーム</a>
+        <h1>検索履歴</h1>
+    </header>
+
+    <main class="list-main">
+        {% if search_history %}
+        <ul class="item-list">
+            {% for history in search_history %}
+            {# 再検索用の条件。None（指定なし・すべて）は空文字にして渡す #}
+            {% set search_conditions = {
+                'area': history.area or '',
+                'shop_type': history.shop_type or '',
+                'alcohol_types': history.alcohol_types or ''
+            } %}
+            <li class="item">
+                {# 同じ条件で検索画面を開く。URLは検索担当のルートに合わせること #}
+                <a class="item-link" href="/search?{{ search_conditions | urlencode }}">
+                    <span class="item-title">{{ history.area or '地域の指定なし' }}</span>
+                    <span class="item-detail">店舗の種類：{{ shop_type_labels.get(history.shop_type, 'すべて') }}</span>
+                    <span class="item-detail">お酒の種類：{{ alcohol_type_labels.get(history.alcohol_types, 'すべて') }}</span>
+                    <time class="item-detail">{{ history.searched_at }}</time>
+                    <span class="item-action">この条件で再検索 →</span>
+                </a>
+            </li>
+            {% endfor %}
+        </ul>
+        {% else %}
+        <p class="empty-message">検索履歴はまだありません。</p>
+        {% endif %}
+    </main>
+</body>
+</html>
